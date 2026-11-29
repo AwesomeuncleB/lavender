@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Write a lesson report | Lavender</title>
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/report-write.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Lavender home">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span>
+      </a>
+      <a class="btn btn-ghost btn-small" href="/dashboard">My account</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dash report-wrap">
+    <p class="loading" id="loading" role="status">Loading the lesson…</p>
+    <p class="form-status" id="page-status" role="alert"></p>
+
+    <div id="lesson-head" hidden>
+      <p class="eyebrow">Lesson report</p>
+      <h1 id="lesson-title"></h1>
+      <p class="lead" id="lesson-meta"></p>
+    </div>
+
+    <!-- Step 1: tutor notes -->
+    <section class="card" id="notes-card" aria-labelledby="notes-title" hidden>
+      <h2 class="h3" id="notes-title">1. Your notes from the lesson</h2>
+      <p class="hint">A minute is enough. The AI turns your notes into a warm report, and you check it before it is sent. The child's name is not sent to the AI.</p>
+      <form id="notes-form" novalidate>
+        <p class="form-status" id="notes-status" role="alert"></p>
+        <div class="field">
+          <label for="topics">What did you cover?</label>
+          <textarea id="topics" name="topics" maxlength="400" required aria-describedby="topics-err" placeholder="For example: adding fractions with the same denominator, reading a short story"></textarea>
+          <p class="field-error" id="topics-err"></p>
+        </div>
+        <fieldset class="field chips-field">
+          <legend class="label">Strengths</legend>
+          <div class="chips" id="strengths-chips"></div>
+          <label for="strengthsNote" class="sr-only">More about strengths</label>
+          <textarea id="strengthsNote" name="strengthsNote" maxlength="600" placeholder="Anything else that went well (optional if you ticked some)" aria-describedby="strengthsNote-err"></textarea>
+          <p class="field-error" id="strengthsNote-err"></p>
+        </fieldset>
+        <fieldset class="field chips-field">
+          <legend class="label">Areas to work on</legend>
+          <div class="chips" id="improve-chips"></div>
+          <label for="improveNote" class="sr-only">More about areas to work on</label>
+          <textarea id="improveNote" name="improveNote" maxlength="600" placeholder="What should they practise? (optional if you ticked some)" aria-describedby="improveNote-err"></textarea>
+          <p class="field-error" id="improveNote-err"></p>
+        </fieldset>
+        <div class="field">
+          <label for="engagement">How engaged were they? <span class="optional">(optional)</span></label>
+          <select id="engagement" name="engagement" aria-describedby="engagement-err"><option value="">Choose</option></select>
+          <p class="field-error" id="engagement-err"></p>
+        </div>
+        <div class="field">
+          <label for="extraNote">Next steps or anything else <span class="optional">(optional)</span></label>
+          <textarea id="extraNote" name="extraNote" maxlength="600" aria-describedby="extraNote-err" placeholder="For example: practise times tables for 10 minutes a day"></textarea>
+          <p class="field-error" id="extraNote-err"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit" id="draft-btn">Write the draft with AI</button>
+          <button class="btn btn-ghost" type="button" id="manual-btn">I'll write it myself</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 2: check and edit -->
+    <section class="card" id="edit-card" aria-labelledby="edit-title" hidden>
+      <h2 class="h3" id="edit-title">2. Check the report, then send it</h2>
+      <p class="hint">Please read it carefully and fix anything that isn't right. Put one point on each line.</p>
+      <form id="edit-form" novalidate>
+        <p class="form-status" id="edit-status" role="alert"></p>
+        <div class="field">
+          <label for="summary">Summary</label>
+          <textarea id="summary" name="summary" maxlength="1200" rows="4" aria-describedby="summary-err"></textarea>
+          <p class="field-error" id="summary-err"></p>
+        </div>
+        <div class="field">
+          <label for="strengths">Strengths</label>
+          <textarea id="strengths" name="strengths" rows="4" aria-describedby="strengths-hint strengths-err"></textarea>
+          <p class="hint" id="strengths-hint">One point per line.</p>
+          <p class="field-error" id="strengths-err"></p>
+        </div>
+        <div class="field">
+          <label for="improve">Areas to work on</label>
+          <textarea id="improve" name="improve" rows="3" aria-describedby="improve-err"></textarea>
+          <p class="field-error" id="improve-err"></p>
+        </div>
+        <div class="field">
+          <label for="nextSteps">Next steps</label>
+          <textarea id="nextSteps" name="nextSteps" rows="3" aria-describedby="nextSteps-err"></textarea>
+          <p class="field-error" id="nextSteps-err"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit" id="send-btn">Send to parent</button>
+          <button class="btn btn-ghost" type="button" id="back-btn">Back to my notes</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: sent -->
+    <section class="card" id="sent-card" aria-labelledby="sent-title" hidden tabindex="-1">
+      <h2 class="h3" id="sent-title">Report sent</h2>
+      <p id="sent-text"></p>
+      <div id="invite-box" hidden>
+        <p>This family booked without an account. Send them this private link. They will be asked to create a free parent account (or log in) to read the report. The link works once and lasts 60 days.</p>
+        <label for="invite-url" class="label">Invite link</label>
+        <input id="invite-url" type="text" readonly>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="copy-btn">Copy link</button>
+          <a class="btn btn-whatsapp" id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <button class="btn btn-ghost" type="button" id="new-invite-btn">Make a new link</button>
+        </div>
+      </div>
+      <p><a href="/dashboard">Back to my lessons</a></p>
+    </section>
+  </main>
+</body>
+</html>

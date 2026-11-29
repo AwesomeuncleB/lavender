@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My account | Lavender</title>
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/dashboard.js"></script>
+</head>
+<body class="account-body">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header account-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Lavender home">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="account-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav account-nav" id="account-nav" aria-label="Account">
+        <ul>
+          <li><a href="/dashboard">Overview</a></li>
+          <li><a href="/profile">My profile</a></li>
+          <li data-role-only="parent" hidden><a href="/book">Book a lesson</a></li>
+          <li data-role-only="tutor" hidden><a href="/board" target="_blank" rel="noopener">Whiteboard</a></li>
+          <li><button class="btn btn-ghost btn-small" type="button" id="logout">Log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dash">
+    <p class="loading" id="loading" role="status">Loading your account…</p>
+
+    <div class="dash-hello" id="hello" hidden>
+      <div>
+        <p class="eyebrow" id="role-label"></p>
+        <h1 id="hello-title"></h1>
+        <p class="lead" id="hello-sub"></p>
+      </div>
+      <!-- Profile completion (hidden when complete) -->
+      <a class="card completion" id="completion" href="/profile" hidden>
+        <span class="completion-head"><strong>Complete your profile</strong><span data-percent></span></span>
+        <span class="progress" role="progressbar" aria-label="Profile complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></span>
+        <span class="hint">Still needed:</span>
+        <ul class="missing-list" data-missing></ul>
+      </a>
+    </div>
+
+    <!-- Quick numbers -->
+    <ul class="stats" id="stats" hidden></ul>
+
+    <!-- Parent -->
+    <div class="dash-grid" id="parent-view" hidden>
+      <section class="card" aria-labelledby="p-lessons-title">
+        <h2 class="h3" id="p-lessons-title">Upcoming lessons</h2>
+        <ul class="list" id="p-lessons"></ul>
+        <p class="empty" id="p-lessons-empty" hidden>No lessons booked yet. Lessons you book while logged in will show here.</p>
+        <p><a class="btn btn-primary" href="/book">Book a lesson</a></p>
+      </section>
+      <section class="card" aria-labelledby="p-reports-title">
+        <h2 class="h3" id="p-reports-title">Lesson reports</h2>
+        <ul class="list" id="p-reports"></ul>
+        <p class="empty" id="p-reports-empty" hidden>After each lesson, your tutor sends a short report about your child's strengths and what to work on. It will appear here.</p>
+      </section>
+    </div>
+
+    <!-- Tutor -->
+    <div id="tutor-pending" hidden>
+      <section class="card notice">
+        <h2 class="h3">Thank you for joining!</h2>
+        <p>Your tutor account is waiting for approval. Our team will review it and contact you. While you wait, please complete your profile so we can get to know you.</p>
+        <p><a class="btn btn-primary" href="/profile">Go to my profile</a></p>
+      </section>
+    </div>
+    <div class="dash-grid" id="tutor-view" hidden>
+      <section class="card" aria-labelledby="t-lessons-title">
+        <h2 class="h3" id="t-lessons-title">Lessons</h2>
+        <p class="hint">Past two weeks and upcoming. After each lesson, write a short report for the parent.</p>
+        <ul class="list" id="t-lessons"></ul>
+        <p class="empty" id="t-lessons-empty" hidden>No lessons booked yet.</p>
+      </section>
+      <section class="card" aria-labelledby="tools-title">
+        <h2 class="h3" id="tools-title">Teaching tools</h2>
+        <p>Open the whiteboard to prepare pages before a lesson. Imported files stay on your device.</p>
+        <p><a class="btn btn-primary" href="/board" target="_blank" rel="noopener">Open the whiteboard</a></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Reminder pop-up for missing profile details -->
+  <dialog class="reminder" id="profile-reminder" aria-labelledby="reminder-title">
+    <div class="reminder-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </div>
+    <h2 class="h3" id="reminder-title">A few details are missing</h2>
+    <p>Please take a moment to complete your profile. It helps us plan lessons and reach you about your bookings.</p>
+    <ul class="missing-list" data-missing></ul>
+    <div class="btn-row btn-row-center">
+      <a class="btn btn-primary" href="/profile">Complete my profile</a>
+      <button class="btn btn-ghost" type="button" data-later>Remind me later</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "lavender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lavender: online K-12 tutoring website with booking, classroom and whiteboard.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/copy-vendor.js",
+    "dev": "node scripts/copy-vendor.js && node scripts/dev-server.js",
+    "dev:fake": "node scripts/copy-vendor.js && node --env-file-if-exists=.env scripts/dev-server.js --fake",
+    "test": "node --test \"tests/*.test.js\"",
+    "get-token": "node scripts/get-refresh-token.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fredoka": "5.3.0",
+    "@fontsource-variable/nunito": "5.3.0",
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "pdfjs-dist": "6.5.438"
+  }
+}

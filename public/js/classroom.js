@@ -1,0 +1,59 @@
+// Classroom: the Daily video room and the whiteboard side by side.
+import { mountBoard } from './board.js';
+import { api } from './common.js';
+
+const layout = document.getElementById('layout');
+const video = document.getElementById('video');
+const title = document.getElementById('video-title');
+const text = document.getElementById('video-text');
+const retry = document.getElementById('retry');
+
+window.lavenderBoard = mountBoard(document.getElementById('board'), { helpText: 'classroom' });
+
+// Phone view: switch between video and board.
+for (const b of document.querySelectorAll('.class-tabs [data-show]')) {
+  b.addEventListener('click', () => {
+    layout.dataset.show = b.dataset.show;
+    for (const x of document.querySelectorAll('.class-tabs [data-show]')) x.setAttribute('aria-pressed', String(x === b));
+    window.dispatchEvent(new Event('resize'));
+  });
+}
+
+const DAILY_URL = /^https:\/\/[a-z0-9-]+\.daily\.co\/[A-Za-z0-9_-]+\?t=[A-Za-z0-9._~%-]+$/;
+
+function message(head, body, canRetry = false) {
+  title.textContent = head;
+  text.textContent = body;
+  retry.hidden = !canRetry;
+}
+
+async function join() {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('r') || !q.get('s')) {
+    message('This link is not complete', 'Please open the classroom link from your booking.');
+    return;
+  }
+  message('Opening the classroom…', 'Please allow your camera and microphone when your browser asks.');
+  const r = await api('/api/class/join', { method: 'POST', body: { r: q.get('r'), e: q.get('e'), s: q.get('s') } });
+  if (!r.ok) {
+    message('We could not open the classroom', r.data.error || 'Please try again in a moment.', r.status >= 500 || r.status === 429);
+    return;
+  }
+  if (r.data.localMode) {
+    message('Local test mode', 'The video call would appear here. Add a Daily API key to use real video.');
+    return;
+  }
+  if (typeof r.data.url !== 'string' || !DAILY_URL.test(r.data.url)) {
+    message('We could not open the classroom', 'Please try again in a moment.', true);
+    return;
+  }
+  const frame = document.createElement('iframe');
+  frame.title = 'Video call';
+  frame.allow = 'camera; microphone; fullscreen; display-capture; autoplay';
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = r.data.url;
+  video.replaceChildren(frame);
+}
+
+retry.addEventListener('click', join);
+join();

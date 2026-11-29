@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lavender logo (placeholder)">
+  <!-- Placeholder logo. Replace this file with the final logo (keep the name logo.svg). -->
+  <rect width="64" height="64" rx="18" fill="#EAE1F7"/>
+  <path d="M12 42c7-3 13-3 20 1 7-4 13-4 20-1v-20c-7-3-13-3-20 1-7-4-13-4-20-1z" fill="#fff" stroke="#4B2A85" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 23v20" stroke="#4B2A85" stroke-width="2.4"/>
+  <path d="M32 21c0-6 3-10 8-12-1 6-3 9-8 12z" fill="#66733D"/>
+  <path d="M32 21c0-5-2-8-6-10 0 5 2 8 6 10z" fill="#7B4FC4"/>
+</svg>

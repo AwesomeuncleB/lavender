@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a free demo lesson | Lavender</title>
+  <meta name="description" content="Choose a day and time for a free 30-minute demo lesson with Lavender. Times are shown in your own time zone.">
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/site.js"></script>
+  <script type="module" src="/js/book.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Lavender home">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/login" data-account-link>Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Free demo lesson</p>
+      <h1>Book a 30-minute demo</h1>
+      <p class="lead">Choose a time that suits your family. It's free, and you'll get your lesson link straight away.</p>
+    </div>
+
+    <div class="book-layout">
+      <div>
+        <!-- Step 1: time -->
+        <section class="card" id="pick" aria-labelledby="pick-title">
+          <h2 id="pick-title" class="h3">1. Choose a day and time</h2>
+          <div class="tz-row">
+            <div class="field">
+              <label for="tz">Your time zone</label>
+              <select id="tz" name="tz"></select>
+              <p class="hint">We picked this from your device. Change it if it looks wrong.</p>
+            </div>
+          </div>
+          <p class="form-status" id="slots-status" role="status" aria-live="polite"></p>
+          <div class="days" id="days" role="group" aria-label="Days"></div>
+          <h3 class="sr-only" id="times-title">Times</h3>
+          <div class="times" id="times" role="group" aria-labelledby="times-title"></div>
+        </section>
+
+        <!-- Step 2: details -->
+        <section class="card" id="details" aria-labelledby="details-title" hidden>
+          <h2 id="details-title" class="h3">2. Tell us about your child</h2>
+          <div class="chosen" id="chosen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span id="chosen-text"></span>
+          </div>
+          <form id="book-form" novalidate>
+            <p class="form-status" id="form-status" role="alert"></p>
+            <div class="row-2">
+              <div class="field">
+                <label for="parentName">Your name</label>
+                <input id="parentName" name="parentName" type="text" autocomplete="name" maxlength="80" required aria-describedby="parentName-err">
+                <p class="field-error" id="parentName-err"></p>
+              </div>
+              <div class="field">
+                <label for="childName">Child's first name</label>
+                <input id="childName" name="childName" type="text" autocomplete="off" maxlength="40" required aria-describedby="childName-err">
+                <p class="field-error" id="childName-err"></p>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="grade">Grade</label>
+                <select id="grade" name="grade" required aria-describedby="grade-err">
+                  <option value="">Choose a grade</option>
+                  <option value="K">Kindergarten</option>
+                  <option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option>
+                  <option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option>
+                  <option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option>
+                </select>
+                <p class="field-error" id="grade-err"></p>
+              </div>
+              <div class="field">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required aria-describedby="subject-err">
+                  <option value="">Choose a subject</option>
+                  <option>English</option><option>Mathematics</option><option>Science</option><option>General Studies</option>
+                </select>
+                <p class="field-error" id="subject-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp number</label>
+              <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+1 555 123 4567" required aria-describedby="whatsapp-hint whatsapp-err">
+              <p class="hint" id="whatsapp-hint">Please include your country code. We'll use it to confirm your lesson.</p>
+              <p class="field-error" id="whatsapp-err"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="optional">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-err">
+              <p class="field-error" id="email-err"></p>
+            </div>
+            <div class="field">
+              <label for="notes">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-hint notes-err"></textarea>
+              <p class="hint" id="notes-hint">For example, topics your child finds hard, or how they like to learn.</p>
+              <p class="field-error" id="notes-err"></p>
+            </div>
+            <!-- Honeypot: hidden from people, bots tend to fill it. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="check" for="guardian">
+                <input id="guardian" name="guardian" type="checkbox" required aria-describedby="guardian-err">
+                <span>I am this child's parent or guardian.</span>
+              </label>
+              <p class="field-error" id="guardian-err"></p>
+            </div>
+            <div id="turnstile" class="field"></div>
+            <button class="btn btn-primary btn-block" type="submit" id="book-btn">Book my free demo</button>
+          </form>
+        </section>
+
+        <!-- Step 3: done -->
+        <section class="card done-box" id="done" aria-labelledby="done-title" hidden tabindex="-1">
+          <div class="big-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+          <h2 id="done-title">You're booked!</h2>
+          <p id="done-when"></p>
+          <p id="done-link-label">Your lesson link:</p>
+          <a class="join-link" id="done-link" href="#" target="_blank" rel="noopener"></a>
+          <p class="hint" id="done-hint">Please save this link. Open it at lesson time on a computer or tablet.</p>
+          <div class="done-actions">
+            <a class="btn btn-whatsapp btn-block" id="done-wa" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+              Confirm on WhatsApp
+            </a>
+            <a class="btn btn-ghost btn-block" href="/">Back to home</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card side-note" aria-labelledby="expect-title">
+        <h2 id="expect-title" class="h3">What to expect</h2>
+        <ul>
+          <li>A friendly 30-minute lesson, one to one.</li>
+          <li>The tutor gets to know your child and checks their current level.</li>
+          <li>You'll hear how we can help, with no pressure at all.</li>
+          <li>Your child needs a computer or tablet with a camera and microphone.</li>
+        </ul>
+        <p class="hint">Prefer to chat first? <a href="https://wa.me/2348175666957" data-wa target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

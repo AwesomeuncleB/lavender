@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /api/
+Disallow: /board
+Disallow: /classroom
+Disallow: /dashboard
+Disallow: /reset-password
+Disallow: /report
+Disallow: /profile

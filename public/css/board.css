@@ -1,0 +1,80 @@
+/* Whiteboard and classroom layout */
+
+.board-body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #F1ECF8; }
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: var(--cream); border-bottom: 1px solid var(--line); }
+.board-top .brand img { width: 32px; height: 32px; }
+.board-top .brand-word { font-size: 1.5rem; }
+.board-top .top-note { font-size: .9rem; color: var(--muted); margin: 0; display: none; }
+@media (min-width: 760px) { .board-top .top-note { display: block; } }
+.board-main { flex: 1; min-height: 0; min-width: 0; display: flex; }
+
+.board-root { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.board-toolbar {
+  display: flex; gap: 6px; align-items: center; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--line);
+  overflow-x: auto; scrollbar-width: thin; flex: none;
+  position: relative; /* keeps hidden labels inside the scroll area */
+}
+.tb-group { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 0; border-right: 1px solid var(--line); flex: none; }
+.tb-group:last-child { border-right: 0; }
+.tb-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px;
+  border: 1.5px solid transparent; background: transparent; color: var(--purple-dark); font: 700 .88rem var(--font-body); cursor: pointer;
+}
+.tb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tb-btn:hover { background: var(--lavender-2); }
+.tb-btn[aria-pressed="true"] { background: var(--purple); color: #fff; }
+.tb-btn:disabled { opacity: .35; cursor: default; background: transparent; }
+.tb-btn.armed { background: #FBEAEC; color: var(--danger); border-color: #F1C6CC; }
+.tb-text { white-space: nowrap; }
+/* On small screens most buttons show icons only (names stay for screen readers). */
+@media (max-width: 1279px) {
+  .tb-btn .tb-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tb-btn.armed .tb-text { position: static; width: auto; height: auto; clip: auto; }
+}
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: var(--swatch); box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; flex: none; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--purple); }
+.size-btn { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid transparent; background: none; display: grid; place-items: center; cursor: pointer; }
+.size-btn i { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--purple-dark); }
+.size-btn[aria-pressed="true"] { border-color: var(--purple); background: var(--lavender-2); }
+.page-label { font-weight: 800; font-size: .88rem; white-space: nowrap; padding: 0 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb-select { min-height: 44px; width: auto; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--line); font-size: .9rem; font-weight: 700; color: var(--purple-dark); }
+
+.board-status { margin: 0; padding: 0 12px; font-size: .92rem; font-weight: 700; color: var(--olive-dark); min-height: 0; }
+.board-status:not(:empty) { padding: 6px 12px; background: #EEF1E4; }
+.board-help { background: var(--cream); border-bottom: 1px solid var(--line); padding: 12px 18px; font-size: .95rem; max-height: 40vh; overflow: auto; flex: none; }
+.board-help ol { margin: 0 0 8px; padding-left: 1.3em; }
+.board-help .hint { margin: 0; }
+
+.board-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 8px; overflow: hidden; }
+.board-sheet { position: relative; background: #fff; box-shadow: 0 2px 12px rgba(43, 24, 86, .12); border-radius: 4px; }
+.board-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.layer-ink { touch-action: none; cursor: crosshair; }
+.erasing .layer-ink { cursor: cell; }
+.drop-hint { display: none; position: absolute; inset: 12px; border: 3px dashed var(--purple-light); border-radius: 16px; background: rgba(234, 225, 247, .85); place-items: center; font-weight: 800; color: var(--purple-dark); font-size: 1.2rem; text-align: center; padding: 20px; }
+.board-stage.dragging .drop-hint { display: grid; }
+
+/* Present mode: only the board and the tools stay visible. */
+.presenting .board-top, .presenting .video-pane, .presenting .board-help { display: none !important; }
+
+/* ---------- Classroom ---------- */
+/* min-width: 0 lets the toolbar scroll instead of widening the page on phones. */
+.class-layout { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.class-board, .video-pane { min-width: 0; }
+.video-pane { display: flex; flex-direction: column; background: var(--purple-dark); color: #fff; min-height: 260px; height: 42vh; flex: none; }
+.video-pane iframe { flex: 1; width: 100%; border: 0; display: block; }
+.video-placeholder { flex: 1; display: grid; place-items: center; text-align: center; padding: 20px; }
+.video-placeholder p { max-width: 36ch; margin: 0 auto 12px; color: #DCD0F2; }
+.video-placeholder h2 { color: #fff; }
+.class-board { flex: 1; min-height: 0; display: flex; }
+@media (min-width: 1000px) {
+  .class-layout { flex-direction: row; }
+  .video-pane { width: 38%; max-width: 560px; height: auto; }
+}
+.class-tabs { display: flex; gap: 6px; padding: 8px; background: var(--purple-dark); }
+@media (min-width: 1000px) { .class-tabs { display: none; } }
+.class-tabs .btn { flex: 1; min-height: 40px; }
+@media (max-width: 999px) {
+  .class-layout[data-show="video"] .class-board { display: none; }
+  .class-layout[data-show="video"] .video-pane { flex: 1; height: auto; }
+  .class-layout[data-show="board"] .video-pane { display: none; }
+}

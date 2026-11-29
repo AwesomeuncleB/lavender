@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My profile | Lavender</title>
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/profile.js"></script>
+</head>
+<body class="account-body">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header account-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Lavender home">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="account-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav account-nav" id="account-nav" aria-label="Account">
+        <ul>
+          <li><a href="/dashboard">Overview</a></li>
+          <li><a href="/profile">My profile</a></li>
+          <li data-role-only="parent" hidden><a href="/book">Book a lesson</a></li>
+          <li data-role-only="tutor" hidden><a href="/board" target="_blank" rel="noopener">Whiteboard</a></li>
+          <li><button class="btn btn-ghost btn-small" type="button" id="logout">Log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dash profile-wrap">
+    <p class="loading" id="loading" role="status">Loading your profile…</p>
+
+    <div id="head" hidden>
+      <p class="eyebrow" id="role-label"></p>
+      <h1>My profile</h1>
+    </div>
+
+    <div class="card completion" id="completion" hidden>
+      <span class="completion-head"><strong>Your profile is almost ready</strong><span data-percent></span></span>
+      <span class="progress" role="progressbar" aria-label="Profile complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></span>
+      <span class="hint">Still needed:</span>
+      <ul class="missing-list" data-missing></ul>
+    </div>
+    <p class="form-status ok" id="complete-note" hidden>Your profile is complete. Thank you!</p>
+
+    <section class="card" aria-labelledby="details-title" id="details-card" hidden>
+      <h2 class="h3" id="details-title">Your details</h2>
+      <form id="profile-form" novalidate>
+        <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
+        <div class="row-2">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required aria-describedby="fullName-err">
+            <p class="field-error" id="fullName-err"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" readonly aria-describedby="email-hint">
+            <p class="hint" id="email-hint">This is the email you log in with.</p>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="whatsapp">WhatsApp number</label>
+            <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+1 555 123 4567" aria-describedby="whatsapp-hint whatsapp-err">
+            <p class="hint" id="whatsapp-hint">With your country code. We use it about your lessons only.</p>
+            <p class="field-error" id="whatsapp-err"></p>
+          </div>
+          <div class="field">
+            <label for="timeZone">Time zone</label>
+            <select id="timeZone" name="timeZone" aria-describedby="timeZone-hint timeZone-err"><option value="">Choose your time zone</option></select>
+            <p class="hint" id="timeZone-hint">So lesson times always make sense for you.</p>
+            <p class="field-error" id="timeZone-err"></p>
+          </div>
+        </div>
+
+        <div id="tutor-fields" hidden>
+          <fieldset class="field chips-field">
+            <legend class="label">Subjects you teach</legend>
+            <div class="chips" id="subjects-chips"></div>
+            <p class="field-error" id="subjects-err"></p>
+          </fieldset>
+          <fieldset class="field chips-field">
+            <legend class="label">Grades you teach</legend>
+            <div class="chips" id="grades-chips"></div>
+            <p class="field-error" id="grades-err"></p>
+          </fieldset>
+          <div class="field">
+            <label for="bio">A short bio</label>
+            <textarea id="bio" name="bio" maxlength="600" rows="4" aria-describedby="bio-hint bio-err" placeholder="Your teaching experience, what you love to teach, and how you help children learn."></textarea>
+            <p class="hint" id="bio-hint">Up to 600 characters. Parents may see this later.</p>
+            <p class="field-error" id="bio-err"></p>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="save-btn">Save my profile</button>
+      </form>
+    </section>
+
+    <!-- Parents: children -->
+    <section class="card" aria-labelledby="kids-title" id="children" hidden>
+      <h2 class="h3" id="kids-title">My children</h2>
+      <ul class="list" id="kids"></ul>
+      <p class="empty" id="kids-empty" hidden>Add your children here. They don't need their own logins.</p>
+      <h3 class="h3">Add a child</h3>
+      <form id="kid-form" class="inline-form" novalidate>
+        <p class="form-status" id="kid-status" role="alert"></p>
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="firstName" type="text" maxlength="40" autocomplete="off" required aria-describedby="firstName-err">
+          <p class="field-error" id="firstName-err"></p>
+        </div>
+        <div class="field">
+          <label for="grade">Grade</label>
+          <select id="grade" name="grade" required aria-describedby="grade-err">
+            <option value="">Choose</option>
+            <option value="K">Kindergarten</option>
+            <option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option>
+            <option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option>
+            <option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option>
+            <option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option>
+          </select>
+          <p class="field-error" id="grade-err"></p>
+        </div>
+        <button class="btn btn-olive" type="submit">Add child</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

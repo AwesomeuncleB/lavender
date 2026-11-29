@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Lavender</title>
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="auth-page">
+    <aside class="auth-side on-dark" aria-hidden="true">
+      <a class="brand" href="/" tabindex="-1"><img src="/img/logo.svg" alt="" width="40" height="40"><span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span></a>
+      <div>
+        <h2>Join a calmer way to learn.</h2>
+        <p>Parents manage their children's profiles and lessons. Tutors teach in a classroom with video and a whiteboard side by side.</p>
+      </div>
+      <p class="auth-quote">Where Kids Bloom Gently</p>
+    </aside>
+    <main class="auth-main" id="main">
+      <a class="brand" href="/" aria-label="Lavender home"><img src="/img/logo.svg" alt="" width="40" height="40"><span class="brand-word">Lavender</span></a>
+      <div class="auth-box">
+        <h1>Create an account</h1>
+        <p class="sub">It only takes a minute.</p>
+        <form id="signup-form" novalidate data-form="signup">
+          <p class="form-status" id="form-status" role="alert"></p>
+          <fieldset class="role-pick">
+            <legend>I am a…</legend>
+            <label>
+              <input type="radio" name="role" value="parent" checked>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.6"/></svg>
+              <strong>Parent or guardian</strong>
+              <span>Book lessons and add your children.</span>
+            </label>
+            <label>
+              <input type="radio" name="role" value="tutor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
+              <strong>Tutor</strong>
+              <span>Teach with Lavender. We review every tutor.</span>
+            </label>
+          </fieldset>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required aria-describedby="fullName-err">
+            <p class="field-error" id="fullName-err"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-err">
+            <p class="field-error" id="email-err"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required aria-describedby="password-hint password-err">
+              <button class="pw-toggle" type="button" data-pw-toggle aria-controls="password" aria-pressed="false">Show</button>
+            </div>
+            <p class="hint" id="password-hint">At least 10 characters. A short sentence is easy to remember.</p>
+            <p class="field-error" id="password-err"></p>
+          </div>
+          <div class="field" id="guardian-field">
+            <label class="check" for="guardian">
+              <input id="guardian" name="guardian" type="checkbox" aria-describedby="guardian-err">
+              <span>I am a parent or legal guardian, and I will add my children myself. Children do not get their own logins.</span>
+            </label>
+            <p class="field-error" id="guardian-err"></p>
+          </div>
+          <p class="notice" id="tutor-note" hidden>After you confirm your email, your tutor account will be <strong>pending</strong> until our team approves it. We will contact you.</p>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="turnstile" class="field"></div>
+          <button class="btn btn-primary btn-block" type="submit">Create my account</button>
+        </form>
+        <p class="auth-links">Already have an account? <a href="/login">Log in</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

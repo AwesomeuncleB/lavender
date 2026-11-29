@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- The invite link carries a private code; never send it to other sites. -->
+  <meta name="referrer" content="no-referrer">
+  <title>Lesson report | Lavender</title>
+  <meta name="theme-color" content="#4B2A85">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/site.js"></script>
+  <script type="module" src="/js/report.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Lavender home">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <span><span class="brand-word">Lavender</span><small>Where Kids Bloom Gently</small></span>
+      </a>
+      <a class="btn btn-ghost btn-small" href="/login" data-account-link>Log in</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dash report-wrap">
+    <p class="loading" id="loading" role="status">Loading the report…</p>
+    <p class="form-status" id="page-status" role="alert"></p>
+
+    <!-- Shown to a parent who opened an invite link without being logged in -->
+    <section class="card center" id="join-card" hidden>
+      <h1 class="h3">A lesson report is waiting for you</h1>
+      <p>Your tutor has written a report about your child's lesson. To keep it private, please create a free parent account or log in. The report will then be saved in your account.</p>
+      <div class="btn-row btn-row-center">
+        <a class="btn btn-primary" href="/signup">Create a free account</a>
+        <a class="btn btn-ghost" href="/login">Log in</a>
+      </div>
+      <p class="hint">After you confirm your email and log in, the report appears in "My account".</p>
+    </section>
+
+    <article class="card report" id="report" hidden aria-labelledby="report-title">
+      <p class="eyebrow" id="report-kind"></p>
+      <h1 id="report-title"></h1>
+      <p class="lead" id="report-meta"></p>
+      <h2 class="h3">Summary</h2>
+      <p id="report-summary"></p>
+      <div class="report-grid">
+        <section aria-labelledby="s-title" class="report-box good">
+          <h2 class="h3" id="s-title">Strengths</h2>
+          <ul id="report-strengths"></ul>
+        </section>
+        <section aria-labelledby="i-title" class="report-box grow">
+          <h2 class="h3" id="i-title">Areas to work on</h2>
+          <ul id="report-improve"></ul>
+        </section>
+      </div>
+      <section aria-labelledby="n-title">
+        <h2 class="h3" id="n-title">Next steps</h2>
+        <ul id="report-next"></ul>
+      </section>
+      <p class="hint report-note">This report was drafted with AI from your tutor's notes, then checked and sent by your tutor. Questions? Message us on WhatsApp.</p>
+      <p><a href="/dashboard">Back to my account</a></p>
+    </article>
+  </main>
+</body>
+</html>
