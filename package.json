@@ -5,7 +5,7 @@
   "description": "Lavender: online K-12 tutoring website with booking, classroom and whiteboard.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "build": "node scripts/copy-vendor.js",
