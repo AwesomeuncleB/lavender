@@ -51,7 +51,7 @@ Enter these in Vercel under **Project → Settings → Environment Variables**. 
 | `SUPABASE_SECRET_KEY` | Yes (for accounts) | Supabase, step A below. **Keep this one very private** |
 | `CRON_SECRET` | Yes (for Supabase free plan) | A long random secret, made the same way as `APP_SECRET`. Turns on the daily keep-alive job |
 | `GROQ_API_KEY` | Optional | Groq console, see "Groq" below. Without it, tutors write reports by hand |
-| `GROQ_MODEL` | Optional | Leave empty to use `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | Optional | Leave empty to use `openai/gpt-oss-120b` (Groq retired the Llama 3 models in August 2026) |
 | `DAILY_API_KEY` | Optional | Daily.co dashboard. Without it, bookings get a Google Meet link instead of the classroom |
 | `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash console. Without them, rate limits are kept in memory |
 | `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` | Optional | Cloudflare dashboard. Set both or neither |

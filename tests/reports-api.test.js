@@ -13,7 +13,7 @@ import { GET as view } from '../api/reports/view.js';
 import { GET as lessons } from '../api/lessons.js';
 import { createFakeAuth, setAuthForTests } from '../lib/auth.js';
 import { createFakeCalendar, setCalendarForTests } from '../lib/google.js';
-import { setAiForTests, AI_FAIL_MESSAGE, shapeReport } from '../lib/ai.js';
+import { setAiForTests, AI_FAIL_MESSAGE, shapeReport, groqRequestBody } from '../lib/ai.js';
 import { resetMemoryLimits } from '../lib/ratelimit.js';
 import { issueFormToken } from '../lib/secrets.js';
 
@@ -194,6 +194,17 @@ test('the tutor lesson list shows past lessons with their report status', async 
   const page = await (await get(lessonRoute, `/api/reports/lesson?lessonId=${lessonId}`, tutor.jar)).json();
   assert.equal(page.lesson.child, 'Zara');
   assert.equal(page.report.status, 'draft');
+});
+
+test('the Groq request uses strict structured output on the default model', () => {
+  const strict = groqRequestBody('openai/gpt-oss-120b', 'sys', 'user');
+  assert.equal(strict.response_format.type, 'json_schema');
+  assert.equal(strict.response_format.json_schema.strict, true);
+  assert.deepEqual(strict.response_format.json_schema.schema.required, ['summary', 'strengths', 'areas_to_improve', 'next_steps']);
+  assert.equal(strict.reasoning_effort, 'low');
+  const other = groqRequestBody('some/other-model', 'sys', 'user');
+  assert.deepEqual(other.response_format, { type: 'json_object' });
+  assert.equal(other.reasoning_effort, undefined);
 });
 
 test('report output from the AI is checked and trimmed', () => {
