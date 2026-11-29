@@ -32,17 +32,9 @@ function applyHeaders(res, path) {
   }
 }
 
-async function serveApi(req, res, path) {
-  const name = path.replace(/^\/api\//, '').replace(/\/+$/, '');
-  if (!/^[a-z0-9\-/]+$/.test(name)) return notFound(res);
-  const file = join(root, 'api', `${name}.js`);
-  let mod;
-  try {
-    await stat(file);
-    mod = await import(pathToFileURL(file).href);
-  } catch {
-    return notFound(res);
-  }
+// Every /api/... request goes through the same single function as on Vercel.
+async function serveApi(req, res) {
+  const mod = await import(pathToFileURL(join(root, 'api', 'router.js')).href);
   const fn = mod[req.method];
   if (typeof fn !== 'function') {
     res.writeHead(405, { 'Content-Type': 'application/json' });

@@ -2,7 +2,7 @@ import { ORIGIN } from './helpers.js';
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GET as keepalive } from '../api/keepalive.js';
+import { GET as keepalive } from '../routes/keepalive.js';
 import { createFakeAuth, setAuthForTests } from '../lib/auth.js';
 
 let auth;

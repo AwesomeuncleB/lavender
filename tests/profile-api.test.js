@@ -1,11 +1,11 @@
 import { request, freshIp, cookiesFrom, cookieHeader } from './helpers.js';
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { POST as signup } from '../api/auth/signup.js';
-import { POST as login } from '../api/auth/login.js';
-import { GET as getProfile, POST as saveProfile } from '../api/profile.js';
-import { GET as me } from '../api/me.js';
-import { POST as addKid } from '../api/children.js';
+import { POST as signup } from '../routes/auth/signup.js';
+import { POST as login } from '../routes/auth/login.js';
+import { GET as getProfile, POST as saveProfile } from '../routes/profile.js';
+import { GET as me } from '../routes/me.js';
+import { POST as addKid } from '../routes/children.js';
 import { createFakeAuth, setAuthForTests } from '../lib/auth.js';
 import { resetMemoryLimits } from '../lib/ratelimit.js';
 import { issueFormToken } from '../lib/secrets.js';

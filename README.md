@@ -213,7 +213,8 @@ There are **no runtime dependencies**. The server uses only Node's built-in feat
 ## Project map
 
 ```
-api/            Server routes (Vercel functions)
+api/router.js   The one Vercel function: sends each /api address to its route (Hobby plan allows 12 functions)
+routes/         Server routes (one file per /api address)
 lib/            Server logic: booking, slots, time zones, Google, accounts, Daily, security
 config/hours.js Tutor weekly hours
 public/         Pages, styles and browser scripts

@@ -1,8 +1,8 @@
 import { request, freshIp } from './helpers.js';
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { POST as book } from '../api/book.js';
-import { GET as slotsRoute } from '../api/slots.js';
+import { POST as book } from '../routes/book.js';
+import { GET as slotsRoute } from '../routes/slots.js';
 import { createFakeCalendar, setCalendarForTests } from '../lib/google.js';
 import { resetMemoryLimits } from '../lib/ratelimit.js';
 import { issueFormToken } from '../lib/secrets.js';
