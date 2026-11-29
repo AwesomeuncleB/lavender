@@ -60,3 +60,10 @@ alter table public.reports enable row level security;
 revoke all on public.profiles from anon, authenticated;
 revoke all on public.children from anon, authenticated;
 revoke all on public.reports from anon, authenticated;
+
+-- The website's server (secret key = service_role) needs these. Newer Supabase
+-- projects no longer grant them automatically for tables made in the SQL Editor.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.profiles to service_role;
+grant select, insert, update, delete on public.children to service_role;
+grant select, insert, update, delete on public.reports to service_role;
