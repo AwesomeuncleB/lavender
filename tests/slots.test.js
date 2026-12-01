@@ -67,6 +67,21 @@ test('BOOKING_MIN_NOTICE_HOURS overrides the notice only with a sensible number'
   }
 });
 
+test('BOOKING_TEST_ALL_DAY=1 opens every half hour, with no gap at midnight', () => {
+  const before = process.env.BOOKING_TEST_ALL_DAY;
+  try {
+    process.env.BOOKING_TEST_ALL_DAY = '1';
+    const slots = generateSlots({ now, windowDays: 1, minNoticeHours: 0 });
+    assert.equal(slots.length, 48 + 1);
+    for (let i = 1; i < slots.length; i++) assert.equal(slots[i].start - slots[i - 1].start, 30 * 60000);
+    process.env.BOOKING_TEST_ALL_DAY = '';
+    assert.ok(generateSlots({ now, windowDays: 1, minNoticeHours: 0 }).length < 48);
+  } finally {
+    if (before === undefined) delete process.env.BOOKING_TEST_ALL_DAY;
+    else process.env.BOOKING_TEST_ALL_DAY = before;
+  }
+});
+
 test('findSlot accepts only real slots from the config', () => {
   const real = generateSlots({ now })[0];
   assert.ok(findSlot(real.start.toISOString(), now));
