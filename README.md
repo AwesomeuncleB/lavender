@@ -53,7 +53,8 @@ Enter these in Vercel under **Project → Settings → Environment Variables**. 
 | `GROQ_API_KEY` | Optional | Groq console, see "Groq" below. Without it, tutors write reports by hand |
 | `GROQ_MODEL` | Optional | Leave empty to use `openai/gpt-oss-120b` (Groq retired the Llama 3 models in August 2026) |
 | `DAILY_API_KEY` | Optional | Daily.co dashboard. Without it, bookings get a Google Meet link instead of the classroom |
-| `VIDEO_PROVIDER` | Optional | Set to `meet` to pause the Daily classroom video and use Google Meet links, while keeping the Daily key. Leave empty to use Daily |
+| `VIDEO_PROVIDER` | Recommended | Which video lessons use: `livekit`, `daily` or `meet` (Google Meet links). Other keys can stay in place |
+| `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | For LiveKit video | LiveKit Cloud project settings, see "LiveKit" below |
 | `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash console. Without them, rate limits are kept in memory |
 | `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` | Optional | Cloudflare dashboard. Set both or neither |
 
@@ -128,6 +129,19 @@ If you set up Supabase before lesson reports or profiles were added, run `supaba
 - Tutors: full name, WhatsApp number, time zone, subjects, grades, and a short bio.
 
 To change this list, edit `lib/profile.js`.
+
+## LiveKit (video inside the classroom), recommended
+
+LiveKit Cloud has a free plan ("Build") with no credit card: about 5,000 participant-minutes a month (roughly 80 thirty-minute demo lessons with tutor and child). When the free minutes run out, new calls stop working until the next month; you are never charged unless you choose a paid plan.
+
+1. Sign up at https://cloud.livekit.io and create a project (name it "Lavender").
+2. Open **Settings → Keys** (or **API Keys**) and create a key. Copy:
+   - the **WebSocket URL**, which looks like `wss://lavender-xxxx.livekit.cloud`, into `LIVEKIT_URL`
+   - the **API Key** into `LIVEKIT_API_KEY`
+   - the **API Secret** into `LIVEKIT_API_SECRET` (keep this private)
+3. In Vercel set `VIDEO_PROVIDER` to `livekit` and redeploy.
+
+Each booking then gets a private classroom link. Tutors join as "Tutor" (they can share their screen); everyone else joins as "Student". Room names are random codes and no names or emails are sent to LiveKit. Usage is shown in the LiveKit dashboard.
 
 ## Daily.co (video inside the classroom), optional
 
@@ -210,6 +224,7 @@ There are **no runtime dependencies**. The server uses only Node's built-in feat
 |---|---|
 | `pdfjs-dist` 6.5.438 (pinned) | Shows PDF pages on the whiteboard. Bundled, not loaded from a CDN. Has the fix for CVE-2024-4367; `npm audit` reports 0 issues |
 | `@fontsource-variable/fredoka`, `@fontsource-variable/nunito`, `@fontsource/cormorant-garamond` | The brand fonts, served from our own site so no visitor data goes to Google Fonts |
+| `livekit-client` 2.26.1 (pinned, Apache-2.0) | The classroom video call. Bundled into `public/vendor`, not loaded from a CDN; `npm audit` reports 0 issues |
 
 ## Project map
 

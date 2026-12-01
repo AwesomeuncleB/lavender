@@ -37,4 +37,9 @@ const fonts = [
   ['@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2', 'cormorant-600.woff2'],
 ];
 for (const [src, dest] of fonts) cpSync(join(nm, src), join(out, 'fonts', dest));
+
+// LiveKit browser library for the classroom video (one self-contained file).
+mkdirSync(join(out, 'livekit'), { recursive: true });
+cpSync(join(nm, 'livekit-client', 'dist', 'livekit-client.esm.mjs'), join(out, 'livekit', 'livekit-client.esm.mjs'));
+cpSync(join(nm, 'livekit-client', 'LICENSE'), join(out, 'livekit', 'LICENSE'));
 console.log('Vendor files copied to public/vendor');

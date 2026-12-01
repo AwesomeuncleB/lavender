@@ -22,5 +22,8 @@ export const POST = handler(async (request) => {
     }
   }
   const out = await joinRoom(room, exp, { isOwner, userName });
-  return json(200, { url: out.url, localMode: !!out.fake, videoPaused: !!out.paused, isTutor: isOwner });
+  if (out.provider === 'livekit' && out.token) {
+    return json(200, { provider: 'livekit', serverUrl: out.serverUrl, token: out.token, isTutor: isOwner });
+  }
+  return json(200, { provider: out.provider || 'daily', url: out.url || null, localMode: !!out.fake, videoPaused: !!out.paused, isTutor: isOwner });
 });

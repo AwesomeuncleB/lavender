@@ -19,7 +19,8 @@ for (const b of document.querySelectorAll('.class-tabs [data-show]')) {
   });
 }
 
-const DAILY_URL = /^https:\/\/[a-z0-9-]+\.daily\.co\/[A-Za-z0-9_-]+\?t=[A-Za-z0-9._~%-]+$/;
+const LIVEKIT_URL = /^wss:\/\/[a-z0-9-]+\.livekit\.cloud$/;
+const DAILY_URL =/^https:\/\/[a-z0-9-]+\.daily\.co\/[A-Za-z0-9_-]+\?t=[A-Za-z0-9._~%-]+$/;
 
 function message(head, body, canRetry = false) {
   title.textContent = head;
@@ -44,7 +45,17 @@ async function join() {
     return;
   }
   if (r.data.localMode) {
-    message('Local test mode', 'The video call would appear here. Add a Daily API key to use real video.');
+    message('Local test mode', 'The video call would appear here. Add the LiveKit or Daily keys to use real video.');
+    return;
+  }
+  if (r.data.provider === 'livekit') {
+    // Only connect to LiveKit Cloud addresses (also enforced by the security policy).
+    if (typeof r.data.serverUrl !== 'string' || !LIVEKIT_URL.test(r.data.serverUrl) || typeof r.data.token !== 'string') {
+      message('We could not open the classroom', 'Please try again in a moment.', true);
+      return;
+    }
+    const { startLivekitCall } = await import('./livekit-call.js');
+    await startLivekitCall(video, r.data);
     return;
   }
   if (typeof r.data.url !== 'string' || !DAILY_URL.test(r.data.url)) {
