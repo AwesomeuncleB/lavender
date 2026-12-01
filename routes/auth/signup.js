@@ -5,7 +5,7 @@ import { checkFormToken, checkHoneypot, checkTurnstile } from '../../lib/secrets
 import { getAuth } from '../../lib/auth.js';
 import { siteUrl } from '../../lib/env.js';
 
-const DONE = 'Almost there! We sent you an email. Please open it and tap the link to confirm your account.';
+const DONE = 'Almost there! If this email is new to us, we have sent you a link. Please open it to confirm your account.';
 
 export const POST = handler(async (request) => {
   const body = await readPost(request);

@@ -1,5 +1,5 @@
 // Log in, sign up, forgot password and reset password forms.
-import { api, setStatus, clearFieldErrors, showFieldError, setupTurnstile, resetTurnstile, passwordToggles, formToken } from './common.js';
+import { api, el, setStatus, clearFieldErrors, showFieldError, setupTurnstile, resetTurnstile, passwordToggles, formToken } from './common.js';
 
 const form = document.querySelector('form[data-form]');
 const kind = form.dataset.form;
@@ -77,6 +77,15 @@ if (kind === 'signup') {
       form.hidden = true;
       setStatus(status, r.data.message, 'ok');
       form.before(status);
+      // Same answer whether or not the email already has an account (so the form
+      // cannot be used to find out who uses Lavender), with help for both cases.
+      const help = el('div', { class: 'notice signup-next' },
+        el('p', { text: 'No email after a few minutes? Check your spam folder.' }),
+        el('p', { text: 'Already have an account with this email? We will not send a new link. Please log in, or reset your password if you have forgotten it.' }),
+        el('p', { class: 'btn-row' },
+          el('a', { class: 'btn btn-primary btn-small', href: '/login', text: 'Log in' }),
+          el('a', { class: 'btn btn-ghost btn-small', href: '/forgot-password', text: 'Reset my password' })));
+      status.after(help);
       status.focus?.();
     }
   });

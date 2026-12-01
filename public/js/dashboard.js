@@ -111,6 +111,12 @@ async function start() {
     $('role-label').textContent = 'Tutor account · pending approval';
     $('hello-sub').textContent = 'We are reviewing your account.';
     $('tutor-pending').hidden = false;
+    // Once the profile is complete, say thank you instead of asking again.
+    const complete = me.profile.percent >= 100;
+    $('pending-todo').hidden = complete;
+    $('pending-done').hidden = !complete;
+    $('pending-btn').textContent = complete ? 'View my profile' : 'Go to my profile';
+    $('pending-btn').className = complete ? 'btn btn-ghost' : 'btn btn-primary';
   }
   maybeRemind(me.profile);
 }
