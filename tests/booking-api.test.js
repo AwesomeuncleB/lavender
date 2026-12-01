@@ -58,6 +58,22 @@ test('Meet mode returns a Google Meet link and puts the board link in the event'
   assert.match(cal.events[0].description, /Whiteboard: https:\/\/lavender\.test\/board/);
 });
 
+test('VIDEO_PROVIDER=meet pauses the classroom video, even with a Daily key set', async () => {
+  process.env.VIDEO_PROVIDER = 'meet';
+  process.env.DAILY_API_KEY = 'kept-but-paused';
+  try {
+    const [start] = await freeSlots();
+    const out = await (await send(bookingBody(start))).json();
+    assert.equal(out.joinType, 'meet');
+    assert.match(out.joinUrl, /^https:\/\/meet\.google\.com\//);
+    const { joinRoom } = await import('../lib/daily.js');
+    assert.deepEqual(await joinRoom('lv-abcdef0123456789', 9999999999), { url: null, paused: true });
+  } finally {
+    delete process.env.VIDEO_PROVIDER;
+    delete process.env.DAILY_API_KEY;
+  }
+});
+
 test('a link that is not a real Meet link is refused and the event is removed', async () => {
   process.env.FAKE_VIDEO = 'meet';
   const [start] = await freeSlots();

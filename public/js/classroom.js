@@ -39,6 +39,10 @@ async function join() {
     message('We could not open the classroom', r.data.error || 'Please try again in a moment.', r.status >= 500 || r.status === 429);
     return;
   }
+  if (r.data.videoPaused) {
+    message('Video is not available here right now', 'Your tutor will send you a Google Meet link for this lesson on WhatsApp. You can still use the whiteboard on this page.');
+    return;
+  }
   if (r.data.localMode) {
     message('Local test mode', 'The video call would appear here. Add a Daily API key to use real video.');
     return;

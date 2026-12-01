@@ -53,6 +53,7 @@ Enter these in Vercel under **Project → Settings → Environment Variables**. 
 | `GROQ_API_KEY` | Optional | Groq console, see "Groq" below. Without it, tutors write reports by hand |
 | `GROQ_MODEL` | Optional | Leave empty to use `openai/gpt-oss-120b` (Groq retired the Llama 3 models in August 2026) |
 | `DAILY_API_KEY` | Optional | Daily.co dashboard. Without it, bookings get a Google Meet link instead of the classroom |
+| `VIDEO_PROVIDER` | Optional | Set to `meet` to pause the Daily classroom video and use Google Meet links, while keeping the Daily key. Leave empty to use Daily |
 | `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash console. Without them, rate limits are kept in memory |
 | `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` | Optional | Cloudflare dashboard. Set both or neither |
 

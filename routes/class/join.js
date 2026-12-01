@@ -22,5 +22,5 @@ export const POST = handler(async (request) => {
     }
   }
   const out = await joinRoom(room, exp, { isOwner, userName });
-  return json(200, { url: out.url, localMode: !!out.fake, isTutor: isOwner });
+  return json(200, { url: out.url, localMode: !!out.fake, videoPaused: !!out.paused, isTutor: isOwner });
 });
