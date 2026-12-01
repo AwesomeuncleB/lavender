@@ -1,7 +1,7 @@
 import './helpers.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateSlots, removeBusy, findSlot } from '../lib/slots.js';
+import { generateSlots, removeBusy, findSlot, minNotice } from '../lib/slots.js';
 
 const hours = {
   monday: [['09:00', '11:00']], tuesday: [['15:00', '16:00']], wednesday: [], thursday: [], friday: [], saturday: [], sunday: [],
@@ -50,6 +50,21 @@ test('a buffer keeps free time around busy events', () => {
   const busy = [{ start: new Date('2026-11-30T09:30:00Z'), end: new Date('2026-11-30T10:00:00Z') }];
   const free = removeBusy(slots, busy, 15).map((s) => s.start.toISOString());
   assert.ok(!free.includes('2026-11-30T09:00:00.000Z'));
+});
+
+test('BOOKING_MIN_NOTICE_HOURS overrides the notice only with a sensible number', () => {
+  const before = process.env.BOOKING_MIN_NOTICE_HOURS;
+  try {
+    process.env.BOOKING_MIN_NOTICE_HOURS = '0';
+    assert.equal(minNotice(), 0);
+    for (const bad of ['-1', 'abc', '999', '']) {
+      process.env.BOOKING_MIN_NOTICE_HOURS = bad;
+      assert.equal(minNotice(), 12, bad);
+    }
+  } finally {
+    if (before === undefined) delete process.env.BOOKING_MIN_NOTICE_HOURS;
+    else process.env.BOOKING_MIN_NOTICE_HOURS = before;
+  }
 });
 
 test('findSlot accepts only real slots from the config', () => {
